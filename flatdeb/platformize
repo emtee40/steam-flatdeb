@@ -86,6 +86,14 @@ is_installed () {
     return 0
 }
 
+# shellcheck disable=SC2016
+dpkg_version=$(in_chroot_simple dpkg-query --show -f '${Version}\n' dpkg)
+declare -a force_remove=(--force-remove-essential --force-depends)
+
+if in_chroot_simple dpkg --compare-versions "${dpkg_version}" ge 1.20.1; then
+    force_remove+=(--force-remove-protected)
+fi
+
 declare -a unwanted=()
 
 echo "Packages installed at the moment:"
@@ -159,8 +167,7 @@ if [ -n "${unwanted[*]}" ]; then
         echo "- $p"
     done
 
-    in_chroot dpkg --purge --force-remove-essential --force-depends \
-        "${unwanted[@]}"
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
 fi
 
 unwanted=()
@@ -197,8 +204,7 @@ if [ -n "${unwanted[*]}" ]; then
         echo "- $p"
     done
 
-    in_chroot dpkg --purge --force-remove-essential --force-depends \
-        "${unwanted[@]}"
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
 fi
 
 unwanted=()
@@ -213,6 +219,5 @@ if [ -n "${unwanted[*]}" ]; then
         echo "- $p"
     done
 
-    in_chroot dpkg --purge --force-remove-essential --force-depends \
-        "${unwanted[@]}"
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
 fi

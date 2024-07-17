@@ -32,6 +32,8 @@ import os
 import subprocess
 import sys
 
+from debian.debian_support import Version
+
 try:
     import typing
 except ImportError:
@@ -75,7 +77,23 @@ def main():
 
     logger.info('Purging leftover configuration files:')
 
+    force_remove = ['--force-depends', '--force-remove-essential']
+
     unwanted = set()        # type: typing.Set[str]
+
+    dpkg_version = subprocess.check_output(
+        in_chroot_simple + [
+            'dpkg-query',
+            '--show',
+            '-f',
+            r'${Version}',
+            'dpkg',
+        ],
+        universal_newlines=True,
+    )
+
+    if Version(dpkg_version) >= Version('1.20.1'):
+        force_remove.append('--force-remove-protected')
 
     with subprocess.Popen(in_chroot_simple + [
         'dpkg-query',
@@ -109,9 +127,7 @@ def main():
         subprocess.check_call(in_chroot + [
             'dpkg',
             '--purge',
-            '--force-depends',
-            '--force-remove-essential',
-        ] + list(unwanted))
+        ] + list(force_remove) + list(unwanted))
 
 
 if __name__ == '__main__':
