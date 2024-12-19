@@ -13,7 +13,9 @@ SPDX-License-Identifier: MIT
 {{- $post_script := or .post_script "" -}}
 {{- $sdk := or .sdk false -}}
 {{- $sdk_packages := or .sdk_packages "" -}}
+{{- $sdk_pre_apt_script := or .sdk_pre_apt_script "" -}}
 {{- $sdk_post_script := or .sdk_post_script "" -}}
+{{- $platform_pre_apt_script := or .platform_pre_apt_script "" -}}
 {{- $platform_post_script := or .platform_post_script "" -}}
 {{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
 {{- $build_id := or .build_id "" -}}
@@ -70,14 +72,28 @@ actions:
     script: '{{ $pre_apt_script }}'
   {{ end }}
 
+  {{ if $sdk }}
+  {{ if $sdk_pre_apt_script }}
+  - action: run
+    label: sdk_pre_apt_script
+    chroot: true
+    script: '{{ $sdk_pre_apt_script }}'
+  {{ end }}{{/* $sdk_pre_apt_script */}}
+  {{ else }}{{/* platform */}}
+  {{ if $platform_pre_apt_script }}
+  - action: run
+    label: platform_pre_apt_script
+    chroot: true
+    script: '{{ $platform_pre_apt_script }}'
+  {{ end }}{{/* $platform_pre_apt_script */}}
+  {{ end }}{{/* platform */}}
+
   {{ if $packages }}
   - action: run
     label: apt-install
     chroot: false
     command: echo; $RECIPEDIR/apt-install {{ if $apt_debug }}--debug{{ end }} "$ROOTDIR" "$RECIPEDIR/runtimes/{{ $runtime }}/packages.yaml"
   {{ end }}
-
-  # TODO: Everything before this step is common to the Platform and SDK
 
   {{ if $sdk }}
   - action: run

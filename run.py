@@ -1984,19 +1984,23 @@ class Builder:
                         with open(dest, 'w', encoding='utf-8') as writer:
                             yaml.safe_dump(sdk_packages, stream=writer)
 
-                    script = sdk_details.get('post_script', '')
+                    for script_name in ('pre_apt_script', 'post_script'):
+                        script = sdk_details.get(script_name, '')
 
-                    if script:
-                        dest = os.path.join(scratch, 'sdk_post_script')
+                        if script:
+                            dest = os.path.join(scratch, 'sdk_' + script_name)
 
-                        with open(dest, 'w', encoding='utf-8') as writer:
-                            writer.write('#!/bin/sh\n')
-                            writer.write(script)
-                            writer.write('\n')
+                            with open(dest, 'w', encoding='utf-8') as writer:
+                                writer.write('#!/bin/sh\n')
+                                writer.write(script)
+                                writer.write('\n')
 
-                        os.chmod(dest, 0o755)
-                        argv.append('-t')
-                        argv.append('sdk_post_script:sdk_post_script')
+                            os.chmod(dest, 0o755)
+                            argv.append('-t')
+                            argv.append(
+                                'sdk_{}:sdk_{}'.format(script_name, script_name),
+                            )
+
                 else:   # not sdk
                     if generate_platform_sysroot_tarball:
                         sysroot_prefix = artifact_prefix + '-sysroot'
@@ -2010,20 +2014,27 @@ class Builder:
                                 sysroot_tarball + '.new'))
 
                     platform_details = self.runtime_details.get('platform', {})
-                    script = platform_details.get('post_script', '')
 
-                    if script:
-                        dest = os.path.join(scratch, 'platform_post_script')
+                    for script_name in ('pre_apt_script', 'post_script'):
+                        script = platform_details.get(script_name, '')
 
-                        with open(dest, 'w', encoding='utf-8') as writer:
-                            writer.write('#!/bin/sh\n')
-                            writer.write(script)
-                            writer.write('\n')
+                        if script:
+                            dest = os.path.join(
+                                scratch, 'platform_' + script_name,
+                            )
 
-                        os.chmod(dest, 0o755)
-                        argv.append('-t')
-                        argv.append(
-                            'platform_post_script:platform_post_script')
+                            with open(dest, 'w', encoding='utf-8') as writer:
+                                writer.write('#!/bin/sh\n')
+                                writer.write(script)
+                                writer.write('\n')
+
+                            os.chmod(dest, 0o755)
+                            argv.append('-t')
+                            argv.append(
+                                'platform_{}:platform_{}'.format(
+                                    script_name, script_name,
+                                ),
+                            )
 
                 overlay = os.path.join(
                     scratch, 'runtimes', runtime, 'flatpak-overlay')
