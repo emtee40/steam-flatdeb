@@ -1840,33 +1840,20 @@ class Builder:
                     with open(dest, 'w', encoding='utf-8') as writer:
                         yaml.safe_dump(packages, stream=writer)
 
-                script = self.runtime_details.get('post_script', '')
+                for script_name in ('pre_apt_script', 'post_script'):
+                    script = self.runtime_details.get(script_name, '')
 
-                if script:
-                    dest = os.path.join(scratch, 'post_script')
+                    if script:
+                        dest = os.path.join(scratch, script_name)
 
-                    with open(dest, 'w', encoding='utf-8') as writer:
-                        writer.write('#!/bin/sh\n')
-                        writer.write(script)
-                        writer.write('\n')
+                        with open(dest, 'w', encoding='utf-8') as writer:
+                            writer.write('#!/bin/sh\n')
+                            writer.write(script)
+                            writer.write('\n')
 
-                    os.chmod(dest, 0o755)
-                    argv.append('-t')
-                    argv.append('post_script:post_script')
-
-                pre_apt_script = self.runtime_details.get('pre_apt_script', '')
-
-                if pre_apt_script:
-                    dest = os.path.join(scratch, 'pre_apt_script')
-
-                    with open(dest, 'w', encoding='utf-8') as writer:
-                        writer.write('#!/bin/sh\n')
-                        writer.write(pre_apt_script)
-                        writer.write('\n')
-
-                    os.chmod(dest, 0o755)
-                    argv.append('-t')
-                    argv.append('pre_apt_script:pre_apt_script')
+                        os.chmod(dest, 0o755)
+                        argv.append('-t')
+                        argv.append('{}:{}'.format(script_name, script_name))
 
                 if sdk:
                     sources_tarball = sources_prefix + '.tar.gz'
