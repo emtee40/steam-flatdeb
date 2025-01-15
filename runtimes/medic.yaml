@@ -89,7 +89,6 @@ platform:
   pre_apt_script: |
     set -eux
     rm -f /etc/apt/preferences.d/*steamrt-no-runtime-overlay.pref
-    apt-get -y update
     apt-get -y full-upgrade
 
 sdk:
