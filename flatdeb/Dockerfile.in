@@ -20,8 +20,7 @@ OS_RELEASE_LABELS
 #endif
 
 #ifdef TOOLBX
-LABEL com.github.containers.toolbox="true"
-LABEL com.github.debarshiray.toolbox="true"
+LABEL com.github.containers.toolbox="true" com.github.debarshiray.toolbox="true"
 #endif
 
 CMD ["/bin/bash"]
