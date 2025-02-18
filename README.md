@@ -48,6 +48,7 @@ On a Debian 12 'bookworm' machine:
     dpkg-dev \
     flatpak \
     flatpak-builder \
+    libarchive-tools \
     ostree \
     pigz \
     python3 \
