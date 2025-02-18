@@ -77,6 +77,9 @@ Then you can run something like this:
         runtimes \
         runtimes/sniper.yaml
 
+Output appears in `~/.cache/flatdeb`, unless overridden with
+`run.py --build-area=…`.
+
 Depending on the current state of the Steam Runtime development cycle,
 the `scout` runtime as configured here might require unreleased packages;
 roll back recent commits if necessary.
