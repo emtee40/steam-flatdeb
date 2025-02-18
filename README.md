@@ -39,7 +39,7 @@ How this fits into the overall Steam Runtime project
 Building Flatpak-style runtimes
 -------------------------------
 
-On a Debian 10 'buster' machine:
+On a Debian 12 'bookworm' machine:
 
     apt install \
     binutils \
