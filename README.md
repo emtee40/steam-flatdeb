@@ -68,14 +68,14 @@ as usual).
 
 Then you can run something like this:
 
-    subprojects/flatdeb/run.py --suite=scout_beta --arch=amd64,i386 base
-    subprojects/flatdeb/run.py --suite=scout_beta --arch=amd64,i386 \
+    subprojects/flatdeb/run.py --suite=sniper --arch=amd64,i386 base
+    subprojects/flatdeb/run.py --suite=sniper --arch=amd64,i386 \
         --no-collect-source-code \
         --no-debug-symbols \
         --no-generate-source-tarball \
         --no-ostree-commit \
         runtimes \
-        runtimes/scout.yaml
+        runtimes/sniper.yaml
 
 Depending on the current state of the Steam Runtime development cycle,
 the `scout` runtime as configured here might require unreleased packages;
