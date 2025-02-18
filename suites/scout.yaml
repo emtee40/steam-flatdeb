@@ -13,6 +13,7 @@ debootstrap_script: unstable
 strip_source_version_suffix: '\+b?srt[0-9~].*'
 sources:
   - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt1/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
@@ -20,6 +21,7 @@ sources:
     apt_components:
       - main
   - label: steamrt-debug
+    build_apt_uri: 'http://repo.steampowered.com/steamrt1/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'

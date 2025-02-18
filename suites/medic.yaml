@@ -31,11 +31,13 @@ sources:
     apt_uri: 'http://security.debian.org/debian-security'
     apt_suite: 'bookworm-security'
   - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
   - label: steamrt-runtime-overlay
+    build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
     apt_suite: medic-runtime-overlay
     keyrings:
