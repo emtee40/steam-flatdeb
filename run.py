@@ -884,6 +884,12 @@ class Builder:
                     self.final_apt_keyrings.extend(keyrings)
 
             uri = source['apt_uri']
+
+            if for_build:
+                uri = source.get('build_apt_uri', uri)
+            else:
+                uri = source.get('final_apt_uri', uri)
+
             suite = source.get('apt_suite', self.apt_suite)
             suite = suite.replace('*', self.apt_suite)
             components = source.get(
