@@ -1,5 +1,5 @@
 ---
-# Copyright 2017-2021 Collabora Ltd.
+# Copyright 2017-2025 Collabora Ltd.
 # SPDX-License-Identifier: MIT
 additional_base_packages:
   - steamrt-customizations
@@ -32,20 +32,8 @@ sources:
       - '3cbbabee-debian-archive-buster-automatic.gpg'
       - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
       - '77e11517-debian-archive-buster-stable.gpg'
+    deb-src: false
 
-    deb-src: false
-  # For security updates' detached debug symbols
-  - label: debian-pu-debug
-    apt_uri: 'http://deb.debian.org/debian-debug'
-    apt_suite: 'buster-proposed-updates-debug'
-    keyrings:
-      - '8dd47936-debian-archive-bullseye-automatic.gpg'
-      - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
-      - '0d6c9793-debian-archive-bullseye-stable.gpg'
-      - '3cbbabee-debian-archive-buster-automatic.gpg'
-      - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
-      - '77e11517-debian-archive-buster-stable.gpg'
-    deb-src: false
   - label: debian-security
     apt_uri: 'http://security.debian.org/debian-security'
     apt_suite: 'buster/updates'
@@ -56,6 +44,13 @@ sources:
       - '3cbbabee-debian-archive-buster-automatic.gpg'
       - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
       - '77e11517-debian-archive-buster-stable.gpg'
+  - label: debian-security-debug
+    apt_uri: 'http://deb.debian.org/debian-security-debug'
+    apt_suite: 'buster-debug/updates'
+    keyrings:
+      - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
+      - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
+
   # Extra source code from older Debian, referenced by Built-Using
   - label: extra-source
     build_apt_uri: http://repo.steampowered.com/steamrt2/extra-source
@@ -63,6 +58,7 @@ sources:
     apt_suite: buster-extra-source
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
+
   - label: steamrt
     build_apt_uri: 'http://repo.steampowered.com/steamrt2/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt2/apt'

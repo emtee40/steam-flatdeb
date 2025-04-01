@@ -1,5 +1,5 @@
 ---
-# Copyright 2017-2021 Collabora Ltd.
+# Copyright 2017-2025 Collabora Ltd.
 # SPDX-License-Identifier: MIT
 additional_base_packages:
   - steamrt-customizations
@@ -22,14 +22,15 @@ sources:
     apt_uri: 'http://deb.debian.org/debian-debug'
     apt_suite: 'bookworm-debug'
     deb-src: false
-  # For security updates' detached debug symbols
-  - label: debian-pu-debug
-    apt_uri: 'http://deb.debian.org/debian-debug'
-    apt_suite: 'bookworm-proposed-updates-debug'
-    deb-src: false
+
   - label: debian-security
     apt_uri: 'http://security.debian.org/debian-security'
     apt_suite: 'bookworm-security'
+  - label: debian-security-debug
+    apt_uri: 'http://deb.debian.org/debian-security-debug'
+    apt_suite: 'bookworm-security-debug'
+    deb-src: false
+
   - label: steamrt
     build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
