@@ -1,9 +1,6 @@
 ---
 # Copyright 2017-2025 Collabora Ltd.
 # SPDX-License-Identifier: MIT
-debootstrap_include:
-  - libdb5.3t64
-  - libssl3t64
 additional_base_packages:
   - steamrt-customizations
 apt_components:
