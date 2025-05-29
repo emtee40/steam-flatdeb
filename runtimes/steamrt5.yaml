@@ -72,6 +72,23 @@ platform:
     rm -f /etc/apt/preferences.d/*steamrt-no-runtime-overlay.pref
     apt-get -y full-upgrade
 
+  minimize_script: |
+    set -eux
+    # libapparmor1: Only needed by sudo, which we removed
+    # login.defs: Provides /etc/login.defs, which we'll delete anyway
+    # openssl-provider-legacy: Only needed for obsolete/insecure algorithms
+    # sqv: Only needed by apt, which we removed
+    dpkg \
+        --force-depends \
+        --force-remove-essential \
+        --force-remove-protected \
+        --purge \
+        libapparmor1 \
+        login.defs \
+        openssl-provider-legacy \
+        sqv \
+        ${NULL+}
+
 sdk:
   add_packages_multiarch:
     - steamrt-libdebug:
