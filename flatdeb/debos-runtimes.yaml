@@ -17,6 +17,7 @@ SPDX-License-Identifier: MIT
 {{- $sdk_post_script := or .sdk_post_script "" -}}
 {{- $platform_pre_apt_script := or .platform_pre_apt_script "" -}}
 {{- $platform_post_script := or .platform_post_script "" -}}
+{{- $platform_minimize_script := or .platform_minimize_script "" -}}
 {{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
 {{- $build_id := or .build_id "" -}}
 {{- $variant := or .variant "" -}}
@@ -342,6 +343,13 @@ actions:
     label: platformize
     chroot: false
     command: 'echo; "$RECIPEDIR/platformize" "$ROOTDIR"'
+
+  {{ if $platform_minimize_script }}
+  - action: run
+    label: platform_minimize_script
+    chroot: true
+    script: '{{ $platform_minimize_script }}'
+  {{ end }}{{/* $platform_minimize_script */}}
 
   # platformize might have removed packages: remove their conffiles too
   - action: run

@@ -2021,7 +2021,11 @@ class Builder:
 
                     platform_details = self.runtime_details.get('platform', {})
 
-                    for script_name in ('pre_apt_script', 'post_script'):
+                    for script_name in (
+                        'pre_apt_script',
+                        'post_script',
+                        'minimize_script',
+                    ):
                         script = platform_details.get(script_name, '')
 
                         if script:
