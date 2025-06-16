@@ -13,7 +13,7 @@ strip_source_version_suffix: '\+bsrt2[.~].*'
 bootstrap_keyring: '77e11517-debian-archive-buster-stable.gpg'
 sources:
   - label: debian
-    apt_uri: 'http://deb.debian.org/debian'
+    apt_uri: 'http://archive.debian.org/debian'
     apt_suite: 'buster'
     keyrings:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
@@ -23,7 +23,7 @@ sources:
       - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
       - '77e11517-debian-archive-buster-stable.gpg'
   - label: debian-debug
-    apt_uri: 'http://deb.debian.org/debian-debug'
+    apt_uri: 'http://archive.debian.org/debian-debug'
     apt_suite: 'buster-debug'
     keyrings:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
@@ -35,7 +35,7 @@ sources:
     deb-src: false
 
   - label: debian-security
-    apt_uri: 'http://security.debian.org/debian-security'
+    apt_uri: 'http://archive.debian.org/debian-security'
     apt_suite: 'buster/updates'
     keyrings:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
@@ -44,12 +44,6 @@ sources:
       - '3cbbabee-debian-archive-buster-automatic.gpg'
       - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
       - '77e11517-debian-archive-buster-stable.gpg'
-  - label: debian-security-debug
-    apt_uri: 'http://deb.debian.org/debian-security-debug'
-    apt_suite: 'buster-debug/updates'
-    keyrings:
-      - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
-      - 'caa96dfa-debian-archive-buster-security-automatic.gpg'
 
   # Extra source code from older Debian, referenced by Built-Using
   - label: extra-source
