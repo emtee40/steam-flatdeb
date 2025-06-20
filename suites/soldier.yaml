@@ -50,6 +50,8 @@ sources:
     build_apt_uri: http://repo.steampowered.com/steamrt2/extra-source
     apt_uri: https://repo.steampowered.com/steamrt2/extra-source
     apt_suite: buster-extra-source
+    deb: false
+    deb-src: true
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
 
