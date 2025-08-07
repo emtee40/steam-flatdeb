@@ -29,7 +29,7 @@ sources:
     deb-src: false
 
   - label: debian-security
-    apt_uri: 'http://security.debian.org/debian-security'
+    apt_uri: 'http://deb.debian.org/debian-security'
     apt_suite: 'bullseye-security'
     keyrings:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'

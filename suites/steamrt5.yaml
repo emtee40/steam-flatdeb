@@ -38,7 +38,7 @@ sources:
     deb-src: false
 
   - label: debian-security
-    apt_uri: 'http://security.debian.org/debian-security'
+    apt_uri: 'http://deb.debian.org/debian-security'
     # TODO: Use forky-security, when it opens
     apt_suite: 'trixie-security'
   - label: debian-security
