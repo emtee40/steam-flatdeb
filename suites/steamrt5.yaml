@@ -11,13 +11,15 @@ can_merge_usr: true
 has_automatic_dbgsym: true
 strip_source_version_suffix: '\+bsrt[345][.~].*'
 bootstrap_keyring: /usr/share/keyrings/debian-archive-keyring.gpg
-# from Debian 14 onwards: xxxxxxxx-debian-archive-forky-stable.gpg
+# from Debian 14 onwards: 'xxxxxxxx-debian-archive-forky-stable.gpg'
 signed_by:
   - /usr/share/keyrings/debian-archive-keyring.gpg
   # from Debian 14 onwards, presumably follows the same pattern as Debian 12:
-  # - 75b188bd-debian-archive-trixie-automatic.gpg
-  # - xxxxxxxx-debian-archive-forky-automatic.gpg
-  # - xxxxxxxx-debian-archive-forky-stable.gpg
+  # - '75b188bd-debian-archive-trixie-automatic.gpg'
+  # - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
+  # - 'xxxxxxxx-debian-archive-forky-automatic.gpg'
+  # - 'xxxxxxxx-debian-archive-forky-stable.gpg'
+  # - 'xxxxxxxx-debian-archive-forky-security-automatic.gpg'
 sources:
   - label: debian
     apt_uri: 'http://deb.debian.org/debian'

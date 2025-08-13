@@ -10,30 +10,39 @@ apt_components:
 can_merge_usr: true
 has_automatic_dbgsym: true
 strip_source_version_suffix: '\+bsrt[34][.~].*'
-bootstrap_keyring: /usr/share/keyrings/debian-archive-keyring.gpg
-# from Debian 13 onwards: b2c39de4-debian-archive-trixie-stable.gpg
+bootstrap_keyring: 'b2c39de4-debian-archive-trixie-stable.gpg'
 signed_by:
-  - /usr/share/keyrings/debian-archive-keyring.gpg
-  # from Debian 13 onwards, presumably follows the same pattern as Debian 12:
-  # - 350947f8-debian-archive-bookworm-automatic.gpg
-  # - 75b188bd-debian-archive-trixie-automatic.gpg
-  # - b2c39de4-debian-archive-trixie-stable.gpg
+  - '75b188bd-debian-archive-trixie-automatic.gpg'
+  - 'b2c39de4-debian-archive-trixie-stable.gpg'
+  - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
 sources:
   - label: debian
     apt_uri: 'http://deb.debian.org/debian'
     apt_suite: 'trixie'
+    keyrings:
+      - '75b188bd-debian-archive-trixie-automatic.gpg'
+      - 'b2c39de4-debian-archive-trixie-stable.gpg'
   - label: debian-debug
     apt_uri: 'http://deb.debian.org/debian-debug'
     apt_suite: 'trixie-debug'
     deb-src: false
+    keyrings:
+      - '75b188bd-debian-archive-trixie-automatic.gpg'
+      - 'b2c39de4-debian-archive-trixie-stable.gpg'
 
   - label: debian-security
     apt_uri: 'http://deb.debian.org/debian-security'
     apt_suite: 'trixie-security'
+    keyrings:
+      - '75b188bd-debian-archive-trixie-automatic.gpg'
+      - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
   - label: debian-security-debug
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     apt_suite: 'trixie-security-debug'
     deb-src: false
+    keyrings:
+      - '75b188bd-debian-archive-trixie-automatic.gpg'
+      - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
 
   - label: steamrt
     build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
