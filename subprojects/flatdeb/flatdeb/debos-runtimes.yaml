@@ -503,4 +503,9 @@ actions:
       "$ROOTDIR/files/lib/os-release"
       {{ or $sources_directory "/scratch/src" }}/MISSING.txt
       "$ROOTDIR/metadata"
-      || true
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
