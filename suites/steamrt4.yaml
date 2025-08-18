@@ -30,7 +30,7 @@ sources:
   - label: debian-security
     apt_uri: 'http://deb.debian.org/debian-security'
     apt_suite: 'trixie-security'
-  - label: debian-security
+  - label: debian-security-debug
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     apt_suite: 'trixie-security-debug'
     deb-src: false

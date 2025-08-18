@@ -41,7 +41,7 @@ sources:
     apt_uri: 'http://deb.debian.org/debian-security'
     # TODO: Use forky-security, when it opens
     apt_suite: 'trixie-security'
-  - label: debian-security
+  - label: debian-security-debug
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     # TODO: Use forky-security-debug, when it opens
     apt_suite: 'trixie-security-debug'
