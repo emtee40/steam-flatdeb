@@ -18,6 +18,7 @@ sources:
     apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
     keyrings:
       - 'valve-archive-keyring.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     apt_components:
       - main
   - label: steamrt-debug
@@ -25,6 +26,7 @@ sources:
     apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
     keyrings:
       - 'valve-archive-keyring.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     apt_components:
       - main/debug
     deb: true
