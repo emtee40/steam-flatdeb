@@ -9,6 +9,7 @@ apt_components:
   - non-free
 can_merge_usr: true
 has_automatic_dbgsym: true
+debootstrap_script: testing
 strip_source_version_suffix: '\+bsrt[345][.~].*'
 bootstrap_keyring: /usr/share/keyrings/debian-archive-keyring.gpg
 # from Debian 14 onwards: 'xxxxxxxx-debian-archive-forky-stable.gpg'
@@ -23,12 +24,10 @@ signed_by:
 sources:
   - label: debian
     apt_uri: 'http://deb.debian.org/debian'
-    # TODO: Use forky, when it opens
-    apt_suite: 'testing'
+    apt_suite: 'forky'
   - label: debian-debug
     apt_uri: 'http://deb.debian.org/debian-debug'
-    # TODO: Use forky-debug, when it opens
-    apt_suite: 'testing-debug'
+    apt_suite: 'forky-debug'
     deb-src: false
 
   - label: debian-unstable
@@ -41,12 +40,10 @@ sources:
 
   - label: debian-security
     apt_uri: 'http://deb.debian.org/debian-security'
-    # TODO: Use forky-security, when it opens
-    apt_suite: 'trixie-security'
+    apt_suite: 'forky-security'
   - label: debian-security-debug
     apt_uri: 'http://deb.debian.org/debian-security-debug'
-    # TODO: Use forky-security-debug, when it opens
-    apt_suite: 'trixie-security-debug'
+    apt_suite: 'forky-security-debug'
     deb-src: false
 
   - label: steamrt
