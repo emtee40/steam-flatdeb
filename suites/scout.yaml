@@ -31,15 +31,6 @@ sources:
       - main/debug
     deb: true
     deb-src: false
-  - label: steam
-    for_build: false
-    for_final: true
-    apt_uri: 'https://repo.steampowered.com/steam'
-    apt_suite: 'precise'
-    keyrings:
-      - 'b05498b7-valve-archive-steam.gpg'
-    apt_components:
-      - steam
   - label: ubuntu
     for_build: false
     for_final: true
