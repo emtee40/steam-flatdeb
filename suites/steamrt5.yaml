@@ -12,16 +12,11 @@ can_merge_usr: true
 has_automatic_dbgsym: true
 debootstrap_script: testing
 strip_source_version_suffix: '\+bsrt[345][.~].*'
+# Use the .gpg version to allow bootstrapping on host OSs before Debian 13
+# From Debian 14 onwards use 'xxxxxxxx-debian-archive-forky-stable.gpg'
 bootstrap_keyring: /usr/share/keyrings/debian-archive-keyring.gpg
-# from Debian 14 onwards: 'xxxxxxxx-debian-archive-forky-stable.gpg'
 signed_by:
-  - /usr/share/keyrings/debian-archive-keyring.gpg
-  # from Debian 14 onwards, presumably follows the same pattern as Debian 12:
-  # - '75b188bd-debian-archive-trixie-automatic.gpg'
-  # - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
-  # - 'xxxxxxxx-debian-archive-forky-automatic.gpg'
-  # - 'xxxxxxxx-debian-archive-forky-stable.gpg'
-  # - 'xxxxxxxx-debian-archive-forky-security-automatic.gpg'
+  - /usr/share/keyrings/debian-archive-keyring.pgp
 sources:
   - label: debian
     apt_uri: 'http://deb.debian.org/debian'

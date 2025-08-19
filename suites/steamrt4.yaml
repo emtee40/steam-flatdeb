@@ -13,9 +13,7 @@ has_automatic_dbgsym: true
 strip_source_version_suffix: '\+bsrt[34][.~].*'
 bootstrap_keyring: 'b2c39de4-debian-archive-trixie-stable.gpg'
 signed_by:
-  - '75b188bd-debian-archive-trixie-automatic.gpg'
-  - 'b2c39de4-debian-archive-trixie-stable.gpg'
-  - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
+  - /usr/share/keyrings/debian-archive-keyring.pgp
 sources:
   - label: debian
     apt_uri: 'http://deb.debian.org/debian'
