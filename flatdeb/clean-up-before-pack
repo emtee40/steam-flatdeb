@@ -112,10 +112,15 @@ for dir in \
     fi
 done
 
+install -d etc/krb5.conf.d
+install -d etc/ld.so.conf.d
+install -d etc/pkcs11/modules
+install -d home
 install -d root
 install -d run
 install -d run/lock
 install -d -m1777 tmp
+install -d usr/share/empty
 install -d var/cache
 install -d -m1777 var/tmp
 ln -s /dev/shm run/shm
