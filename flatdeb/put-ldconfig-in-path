@@ -43,6 +43,7 @@ set -x
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 if ! test -e "$sysroot/bin/ldconfig"; then
     ln -s /sbin/ldconfig "$sysroot/bin/ldconfig"
