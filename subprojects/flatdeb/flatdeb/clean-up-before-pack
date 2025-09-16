@@ -53,10 +53,6 @@ set_file_contents () {
     mv -f "$sysroot/$file.dpkg-new" "$sysroot/$file"
 }
 
-in_chroot () {
-    chroot "$sysroot" "$@"
-}
-
 rm -fr \
 etc/.pwd.lock \
 etc/group- \
