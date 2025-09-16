@@ -2004,7 +2004,9 @@ class Builder:
                             os.chmod(dest, 0o755)
                             argv.append('-t')
                             argv.append(
-                                'sdk_{}:sdk_{}'.format(script_name, script_name),
+                                'sdk_{}:sdk_{}'.format(
+                                    script_name, script_name,
+                                ),
                             )
 
                 else:   # not sdk
