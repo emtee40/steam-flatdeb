@@ -44,6 +44,7 @@ fi
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 in_chroot_simple () {
     chroot -- "$sysroot" /usr/bin/env \
