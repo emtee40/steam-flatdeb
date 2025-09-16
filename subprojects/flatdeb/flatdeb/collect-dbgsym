@@ -48,6 +48,9 @@ from debian.deb822 import Packages
 logger = logging.getLogger('flatdeb.collect-dbgsym')
 
 
+SAFE_PATH = '/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin'
+
+
 class InstalledPackage:
     def __init__(self, fields):
         # type: (typing.Sequence[str]) -> None
@@ -205,6 +208,8 @@ def main():
     for var in ('ftp_proxy', 'http_proxy', 'https_proxy', 'no_proxy'):
         if var in os.environ:
             in_chroot.append('{}={}'.format(var, os.environ[var]))
+
+    in_chroot.append('PATH={}'.format(SAFE_PATH))
 
     wanted_packages = set()     # type: typing.Set[InstalledPackage]
     to_inspect = set()          # type: typing.Set[str]
