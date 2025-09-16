@@ -45,6 +45,9 @@ else:
 logger = logging.getLogger('flatdeb.purge-conffiles')
 
 
+SAFE_PATH = '/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin'
+
+
 def main():
     # type: (...) -> None
 
@@ -64,11 +67,13 @@ def main():
         '--register=no',
         'env',
         'DEBIAN_FRONTEND=noninteractive',
+        'PATH={}'.format(SAFE_PATH),
         'SUDO_FORCE_REMOVE=yes',
     ]
 
     in_chroot_simple = [
         'chroot', '--', args.sysroot,
+        '/usr/bin/env', 'PATH={}'.format(SAFE_PATH),
     ]
 
     for var in ('ftp_proxy', 'http_proxy', 'https_proxy', 'no_proxy'):

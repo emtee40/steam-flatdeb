@@ -35,6 +35,7 @@ set -u
 set -o pipefail
 
 me="$(basename "$0")"
+safe_path=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
 
 if [ "$#" != 1 ] || [ "$1" = '--help' ] || [ "$(id -u)" != 0 ] ||
         ! [ -d "$1" ]; then
@@ -47,12 +48,15 @@ fi
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 ls -ld bin sbin lib*
 ls -ld usr/*
 
 in_chroot () {
-    chroot "$sysroot" "$@"
+    chroot -- "$sysroot" /usr/bin/env \
+        PATH="$safe_path" \
+        "$@"
 }
 
 unmerged=no

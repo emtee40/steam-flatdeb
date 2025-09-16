@@ -49,6 +49,7 @@ set -x
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 rm -fr --one-file-system \
     etc/apparmor \

@@ -51,6 +51,9 @@ else:
 logger = logging.getLogger('flatdeb.apt-install')
 
 
+SAFE_PATH = '/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin'
+
+
 def main():
     # type: (...) -> None
     parser = argparse.ArgumentParser(
@@ -78,7 +81,9 @@ def main():
         '--pipe',
         '--tmpfs=/run/lock',
         '--register=no',
-        'env', 'DEBIAN_FRONTEND=noninteractive',
+        'env',
+        'DEBIAN_FRONTEND=noninteractive',
+        'PATH={}'.format(SAFE_PATH),
     ]
 
     for var in ('ftp_proxy', 'http_proxy', 'https_proxy', 'no_proxy'):

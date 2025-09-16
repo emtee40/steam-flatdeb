@@ -49,6 +49,9 @@ else:
 logger = logging.getLogger('flatdeb.collect-source-code')
 
 
+SAFE_PATH = '/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin'
+
+
 class SourceRequired:
     def __init__(self, source, source_version):
         # type: (str, Version) -> None
@@ -143,6 +146,8 @@ def main():
     for var in ('ftp_proxy', 'http_proxy', 'https_proxy', 'no_proxy'):
         if var in os.environ:
             in_chroot.append('{}={}'.format(var, os.environ[var]))
+
+    in_chroot.append('PATH={}'.format(SAFE_PATH))
 
     sources_required = set()
 
