@@ -90,7 +90,12 @@ actions:
       "$ROOTDIR/etc/apt/sources.list.d"/*
       "$ROOTDIR/etc/debian_chroot"
       "$ROOTDIR/lib/os-release"
-      || true
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
 
   {{ if $additional_base_packages }}
   - action: run
@@ -242,4 +247,9 @@ actions:
       etc/apt/sources.list.d/*
       etc/debian_chroot
       usr/lib/os-release
-      || true
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
