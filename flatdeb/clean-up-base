@@ -42,10 +42,7 @@ fi
 
 sysroot="$1"
 cd "$sysroot"
-
-in_chroot () {
-    chroot "$sysroot" "$@"
-}
+sysroot="$(pwd)"
 
 set_file_contents () {
     file="$1"

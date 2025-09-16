@@ -41,6 +41,7 @@ fi
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 set_file_contents () {
     file="$1"
@@ -51,10 +52,6 @@ set_file_contents () {
     cat > "$sysroot/$file.dpkg-new"
     chmod "$permissions" "$sysroot/$file.dpkg-new"
     mv -f "$sysroot/$file.dpkg-new" "$sysroot/$file"
-}
-
-in_chroot () {
-    chroot "$sysroot" "$@"
 }
 
 rm -fr \

@@ -29,6 +29,7 @@ set -u
 set -o pipefail
 
 me="$(basename "$0")"
+safe_path=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
 
 if [ "$#" != 1 ] || [ "$1" = '--help' ] || [ "x$(id -u)" != x0 ] ||
         ! [ -d "$1" ]; then
@@ -43,6 +44,7 @@ set -x
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 in_chroot () {
     local var
@@ -54,7 +56,9 @@ in_chroot () {
     done
 
     systemd-nspawn --directory="$sysroot" --as-pid2 --pipe --tmpfs=/run/lock \
-    --register=no env DEBIAN_FRONTEND=noninteractive \
+    --register=no -- /usr/bin/env \
+    DEBIAN_FRONTEND=noninteractive \
+    PATH="$safe_path" \
     "$@"
 }
 

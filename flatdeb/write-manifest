@@ -30,6 +30,7 @@ set -o pipefail
 
 me="$(basename "$0")"
 debug=
+safe_path=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
 
 usage () {
     local status="${1-2}"
@@ -92,9 +93,12 @@ fi
 
 sysroot="$1"
 cd "$sysroot"
+sysroot="$(pwd)"
 
 in_chroot () {
-    chroot "$sysroot" "$@"
+    chroot -- "$sysroot" /usr/bin/env \
+        PATH="$safe_path" \
+        "$@"
 }
 
 export DEBIAN_FRONTEND=noninteractive
