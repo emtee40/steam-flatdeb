@@ -12,13 +12,13 @@ On a Debian 11 'bullseye' or Debian 12 'bookworm' machine:
     apt install \
     binutils \
     cpp \
-    debootstrap \
     debos \
     dpkg-dev \
     flatpak \
     flatpak-builder \
     libarchive-tools \
     linux-image-amd64 \
+    mmdebstrap \
     mount \
     ostree \
     pigz \

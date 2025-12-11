@@ -42,7 +42,11 @@ def main() -> None:
     parser.add_argument('mirror')
 
     args = parser.parse_args()
-    argv = ['debootstrap']
+    argv = [
+        'mmdebstrap',
+        '--hook-directory',
+        str(Path(__file__).parent / 'base'),
+    ]
 
     if args.arch:
         argv.append(f'--arch={args.arch}')
@@ -72,6 +76,7 @@ def main() -> None:
         argv.append('--no-merged-usr')
 
     argv.append('--variant=minbase')
+    argv.append('--verbose')
     argv.append(args.suite)
     argv.append(args.sysroot)
     argv.append(args.mirror)
@@ -79,16 +84,7 @@ def main() -> None:
     if args.script:
         argv.append(args.script)
 
-    try:
-        subprocess.check_call(argv)
-    except subprocess.CalledProcessError:
-        with open(
-            str(Path(args.sysroot, 'debootstrap', 'debootstrap.log'))
-        ) as reader:
-            for line in reader:
-                logger.error(line)
-
-        raise
+    subprocess.check_call(argv)
 
     with suppress(FileNotFoundError):
         Path(args.sysroot, 'etc', 'resolv.conf').unlink()

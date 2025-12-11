@@ -15,6 +15,7 @@ fi
 n=0
 for shell_script in \
         deb-buildapi/configure \
+        flatdeb/base/*.sh \
         flatdeb/clean-up-base \
         flatdeb/clean-up-before-pack \
         flatdeb/disable-services \

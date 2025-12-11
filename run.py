@@ -36,6 +36,7 @@ import json
 import logging
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,7 @@ import tarfile
 import typing
 import urllib.parse
 from contextlib import ExitStack
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
@@ -231,16 +233,30 @@ class AptSource:
             trusted=trusted,
         )
 
-    def __str__(self):
-        # type: () -> str
+    def __str__(self) -> str:
+        return self.to_string()
+
+    def to_string(
+        self,
+        force_signed_by: Path | None = None,
+        sysroot: Path | None = None,
+    ) -> str:
         options: typing.List[str] = []
 
-        if self.signed_by:
-            options.append(
-                'signed-by={}'.format(
-                    ','.join(map(str, self.signed_by))
-                )
-            )
+        if force_signed_by is not None:
+            options.append('signed-by=' + str(force_signed_by))
+        elif self.signed_by:
+            signed_by: typing.List[str] = []
+
+            for item in self.signed_by:
+                s = str(item)
+
+                if s.startswith('/') and sysroot is not None:
+                    s = str(sysroot / s.lstrip('/'))
+
+                signed_by.append(s)
+
+            options.append('signed-by=' + ','.join(signed_by))
 
         if self.trusted:
             options.append('trusted=yes')
@@ -250,13 +266,14 @@ class AptSource:
         else:
             maybe_options = ''
 
-        return '%s%s %s %s %s' % (
+        result = '%s%s %s %s %s' % (
             self.kind,
             maybe_options,
             self.uri,
             self.suite,
             ' '.join(self.components),
         )
+        return result
 
 
 class Builder:
@@ -1003,6 +1020,9 @@ class Builder:
             )
             self.ensure_build_area()
 
+            # mmdebstrap needs to be able to read apt keys from here
+            os.chmod(scratch, 0o755)
+
             # debootstrap only supports one suite, so we use the first
             apt_suite = self.build_apt_sources[0].suite
             dest_recipe = os.path.join(scratch, 'flatdeb.yaml')
@@ -1010,6 +1030,10 @@ class Builder:
 
             for helper in (
                 'apt-install',
+                'base/customize.sh',
+                'base/essential.sh',
+                'base/extract.sh',
+                'base/setup.sh',
                 'clean-up-base',
                 'clean-up-before-pack',
                 'debootstrap',
@@ -1020,6 +1044,8 @@ class Builder:
                 'write-manifest',
             ):
                 dest = os.path.join(scratch, helper)
+                logger.debug('Copying %s to %s', helper, dest)
+                os.makedirs(os.path.dirname(dest), 0o755, exist_ok=True)
                 shutil.copyfile(
                     os.path.join(
                         os.path.dirname(__file__),
@@ -1063,13 +1089,52 @@ class Builder:
                 apt_keyring_prefix='flatdeb-build-',
             )
 
+            apt_keyrings = list(self.build_apt_keyrings)
+
+            if self.bootstrap_apt_keyring:
+                apt_keyrings[:0] = [self.bootstrap_apt_keyring]
+            elif self.suite_details.get('bootstrap_keyring', ''):
+                apt_keyrings[:0] = [self.suite_details['bootstrap_keyring']]
+
+            force_signed_by: Path | None = None
+
+            for keyring in apt_keyrings:
+                if Path('suites', keyring).exists():
+                    keyring_path = Path('suites', keyring)
+                elif Path(keyring).exists():
+                    keyring_path = Path(keyring)
+                else:
+                    raise RuntimeError('Cannot open {}'.format(keyring))
+
+                if self.use_signed_by:
+                    keyring_dir = 'keyrings'
+                else:
+                    keyring_dir = 'trusted.gpg.d'
+
+                base = 'flatdeb-build-' + keyring_path.name
+                dest = Path(
+                    scratch, 'suites', apt_suite, 'overlay',
+                    'etc', 'apt', keyring_dir, base,
+                )
+                shutil.copyfile(str(keyring_path), str(dest))
+                force_signed_by = dest
+
+                # For now we assume that only the first keyring is needed
+                # at the bootstrap stage. debootstrap only supported one
+                # keyring anyway, and with mmdebstrap it's simplest if
+                # we only supply the keyring required for the bootstrap.
+                break
+
             argv = [
                 'debos',
                 '--artifactdir={}'.format(self.build_area),
                 '-t', 'architecture:{}'.format(self.primary_dpkg_arch),
                 '-t', 'suite:{}'.format(apt_suite),
-                '-t', 'mirror:{}'.format(
-                    self.build_apt_sources[0].uri,
+                '-t', 'apt_source:{}'.format(
+                    self.build_apt_sources[0].to_string(
+                        force_signed_by=force_signed_by,
+                        sysroot=Path(scratch, 'suites', apt_suite, 'overlay'),
+                    ),
                 ),
                 '-t', 'ospack:{}'.format(tarball + '.new'),
                 '-t', 'artifact_prefix:base-{}-{}'.format(
@@ -1107,11 +1172,6 @@ class Builder:
                     self.escape_variant_id(self.variant_id)
                 ))
 
-            exclude = self.suite_details.get('debootstrap_exclude')
-            if exclude:
-                argv.append('-t')
-                argv.append('exclude:{}'.format(','.join(exclude)))
-
             include = self.suite_details.get('debootstrap_include')
             if include:
                 argv.append('-t')
@@ -1122,52 +1182,30 @@ class Builder:
                 argv.append('-t')
                 argv.append(f'debootstrap_script:{script}')
 
+            mmdebstrap_args: typing.List[str] = []
+
+            hooks = self.suite_details.get('mmdebstrap_hook_dirs')
+            if hooks:
+                for hook in hooks:
+                    if hook.startswith('flatdeb/'):
+                        hook = str(Path(scratch, hook[len('flatdeb/'):]))
+                    elif hook.startswith('mmdebstrap/'):
+                        hook = '/usr/share/' + hook
+
+                    mmdebstrap_args.append(
+                        '--hook-dir=' + shlex.quote(hook),
+                    )
+
+            if mmdebstrap_args:
+                argv.append('-t')
+                argv.append('mmdebstrap_args:' + ' '.join(mmdebstrap_args))
+
             add_pkgs = self.suite_details.get('additional_base_packages')
             if add_pkgs:
                 argv.append('-t')
                 argv.append('additional_base_packages:{}'.format(
                     self.yaml_dump_one_line(add_pkgs)
                 ))
-
-            apt_keyrings = list(self.build_apt_keyrings)
-
-            if self.bootstrap_apt_keyring:
-                apt_keyrings[:0] = [self.bootstrap_apt_keyring]
-            elif self.suite_details.get('bootstrap_keyring', ''):
-                apt_keyrings[:0] = [self.suite_details['bootstrap_keyring']]
-
-            for keyring in apt_keyrings:
-                if os.path.exists(os.path.join('suites', keyring)):
-                    keyring = os.path.join('suites', keyring)
-                elif os.path.exists(keyring):
-                    pass
-                else:
-                    raise RuntimeError('Cannot open {}'.format(keyring))
-
-                if self.use_signed_by:
-                    keyring_dir = 'keyrings'
-                else:
-                    keyring_dir = 'trusted.gpg.d'
-
-                dest = os.path.join(
-                    scratch, 'suites', apt_suite, 'overlay',
-                    'etc', 'apt', keyring_dir,
-                    'flatdeb-build-' + os.path.basename(keyring),
-                )
-                shutil.copyfile(keyring, dest)
-
-                argv.append('-t')
-                argv.append(
-                    'keyring:suites/{}/overlay/etc/apt/{}/{}'.format(
-                        apt_suite,
-                        keyring_dir,
-                        'flatdeb-build-' + os.path.basename(keyring),
-                    )
-                )
-
-                # debootstrap only supports one keyring and one apt source,
-                # so we take the first one
-                break
 
             components = self.build_apt_sources[0].components
 

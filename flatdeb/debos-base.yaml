@@ -8,13 +8,11 @@ SPDX-License-Identifier: MIT
 {{- $components := or .components "" -}}
 {{- $suite := or .suite "stretch" -}}
 {{- $foreignarchs := or .foreignarchs "" -}}
-{{- $mirror := or .mirror "http://deb.debian.org/debian" -}}
+{{- $apt_source := or .apt_source (printf "deb http://deb.debian.org/debian %s %s" $suite $components) -}}
 {{- $mergedusr := or .mergedusr "false" }}
-{{- $keyring := or .keyring "" -}}
+{{- $mmdebstrap_args := or .mmdebstrap_args "" }}
 {{- $additional_base_packages := or .additional_base_packages "" -}}
 {{- $build_id := or .build_id "" -}}
-{{- $debootstrap_script := or .debootstrap_script "" -}}
-{{- $exclude := or .exclude "" -}}
 {{- $include := or .include "" -}}
 {{- $variant := or .variant "Minimal base system" -}}
 {{- $variant_id := or .variant_id "base" -}}
@@ -25,57 +23,27 @@ SPDX-License-Identifier: MIT
 architecture: {{ $architecture }}
 
 actions:
-  # Make sure Ubuntu precise doesn't try to migrate /run
   - action: run
-    label: create skeleton chroot
-    command: |
-      set -e
-      echo
-      install -d "$ROOTDIR"
-      install -d "$ROOTDIR/run"
-      install -d "$ROOTDIR/var"
-      ln -fns /run "$ROOTDIR/var/run"
-      ln -fns /dev/shm "$ROOTDIR/run/shm"
-
-  - action: run
-    label: debootstrap
+    label: mmdebstrap
     chroot: false
     command: |
-      set -e
-      "$RECIPEDIR/debootstrap" \
+      set -eux
+      mmdebstrap \
+          --hook-directory "$RECIPEDIR/base" \
           --arch "{{ $architecture }}" \
           --components "{{ $components }}" \
-          --exclude "{{ $exclude }}" \
-          --include "{{ $include }}" \
-          --keyring-file "{{ $keyring }}" \
+          {{ if $include }} --include "{{ $include }}" {{ end }} \
           {{ if eq $mergedusr "true" }}--merged-usr{{ else }}--no-merged-usr{{ end }} \
-          --script "{{ $debootstrap_script }}" \
+          --variant=minbase \
+          --verbose \
+          {{ if $mmdebstrap_args }}{{ $mmdebstrap_args }}{{ end }} \
           "{{ $suite }}" \
           "$ROOTDIR" \
-          "{{ $mirror }}"
+          "{{ $apt_source }}" \
+          ${NULL+}
 
   - action: overlay
     source: suites/{{ $suite }}/overlay
-
-  - action: run
-    label: remove extra apt sources
-    chroot: false
-    command: |
-      set -e
-      echo
-      rm -fr "$ROOTDIR/etc/apt/sources.list.d"
-      mkdir "$ROOTDIR/etc/apt/sources.list.d"
-
-  - action: run
-    label: clean up bootstrap apt configuration
-    chroot: false
-    command: |
-      set -e
-      echo
-      rm -frv "$ROOTDIR/etc/apt/trustdb.gpg"
-      rm -frv "$ROOTDIR/etc/apt/trustdb.gpg~"
-      rm -frv "$ROOTDIR/etc/apt/trusted.gpg"
-      rm -frv "$ROOTDIR/etc/apt/trusted.gpg~"
 
   - action: run
     label: list apt configuration
