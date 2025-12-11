@@ -1296,6 +1296,10 @@ class Builder:
             self.apt_suite,
             ','.join(self.dpkg_archs),
         )
+        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+            self.apt_suite,
+            ','.join(self.dpkg_archs),
+        )
 
         with ExitStack() as stack:
             scratch = stack.enter_context(
@@ -1356,6 +1360,7 @@ class Builder:
                 '-t', 'flatpak_arch:{}'.format(self.flatpak_arch),
                 '-t', 'suite:{}'.format(self.apt_suite),
                 '-t', 'ospack:{}'.format(tarball),
+                '-t', 'apt_tarball:{}'.format(apt_tarball),
                 '-t', 'artifact_prefix:{}'.format(artifact_prefix),
                 '-t', 'runtime:{}'.format(runtime),
                 '-t', 'runtime_branch:{}'.format(self.runtime_branch),
@@ -1482,6 +1487,10 @@ class Builder:
             self.apt_suite,
             ','.join(self.dpkg_archs),
         )
+        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+            self.apt_suite,
+            ','.join(self.dpkg_archs),
+        )
 
         with ExitStack() as stack:
             scratch = stack.enter_context(
@@ -1548,6 +1557,7 @@ class Builder:
                 '-t', 'flatpak_arch:{}'.format(self.flatpak_arch),
                 '-t', 'suite:{}'.format(self.apt_suite),
                 '-t', 'ospack:{}'.format(tarball),
+                '-t', 'apt_tarball:{}'.format(apt_tarball),
                 '-t', 'artifact_prefix:{}'.format(artifact_prefix),
                 '-t', 'runtime:{}'.format(runtime),
                 '-t', 'runtime_branch:{}'.format(self.runtime_branch),
@@ -1734,6 +1744,11 @@ class Builder:
             self.apt_suite,
             ','.join(self.dpkg_archs),
         )
+        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+            self.apt_suite,
+            ','.join(self.dpkg_archs),
+        )
+
         source_required = 'base-{}-{}.source-required.txt'.format(
             self.apt_suite,
             ','.join(self.dpkg_archs),
@@ -1825,6 +1840,7 @@ class Builder:
                     '-t', 'flatpak_arch:{}'.format(self.flatpak_arch),
                     '-t', 'suite:{}'.format(self.apt_suite),
                     '-t', 'ospack:{}'.format(tarball),
+                    '-t', 'apt_tarball:{}'.format(apt_tarball),
                     '-t', 'ospack_source_required:{}'.format(source_required),
                     '-t', 'artifact_prefix:{}'.format(artifact_prefix),
                     '-t', 'ostree_prefix:{}'.format(ostree_prefix),

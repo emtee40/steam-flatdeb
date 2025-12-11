@@ -24,6 +24,7 @@ SPDX-License-Identifier: MIT
 {{- $variant_id := or .variant_id "" -}}
 {{- $ospack := or .ospack (printf "base-%s-%s.tar.gz" $suite $architecture) -}}
 {{- $ospack_source_required := or .ospack_source_required (printf "base-%s-%s.source-required.txt" $suite $architecture) -}}
+{{- $apt_tarball := or .apt_tarball (printf "base-%s-%s.apt.tar.gz" $suite $architecture) -}}
 {{- $runtime := .runtime -}}
 {{- $runtime_branch := or .runtime_branch "master" -}}
 {{- $artifact_prefix := or .artifact_prefix (printf "%s-%s-%s" $runtime $flatpak_arch $runtime_branch) -}}
@@ -48,6 +49,10 @@ actions:
   - action: unpack
     compression: gz
     file: {{ $ospack }}
+
+  - action: unpack
+    compression: gz
+    file: {{ $apt_tarball }}
 
   # TODO: This duplicates what we should have done in debos-base.yaml
   - action: run

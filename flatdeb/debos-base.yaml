@@ -173,6 +173,19 @@ actions:
       set -e;
       echo;
       tar -cf "$ARTIFACTDIR/{{ $ospack }}"
+      --anchored
+      --exclude="./etc/apt/apt.conf"
+      --exclude="./etc/apt/apt.conf.d/flatdeb-build-*"
+      --exclude="./etc/apt/auth.conf"
+      --exclude="./etc/apt/auth.conf.d/flatdeb-build-*"
+      --exclude="./etc/apt/keyrings/flatdeb-build-*"
+      --exclude="./etc/apt/preferences"
+      --exclude="./etc/apt/preferences.d/flatdeb-build-*"
+      --exclude="./etc/apt/sources.list"
+      --exclude="./etc/apt/sources.list.d/flatdeb-build-*"
+      --exclude="./etc/apt/trusted.gpg"
+      --exclude="./etc/apt/trusted.gpg.d/flatdeb-build-*"
+      --exclude="./var/lib/apt/lists"
       --numeric-owner
       --sort=name
       --use-compress-program="pigz -n --rsyncable"
