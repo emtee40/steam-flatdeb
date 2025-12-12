@@ -46,7 +46,7 @@ actions:
     source: suites/{{ $suite }}/overlay
 
   - action: run
-    label: list apt configuration
+    label: list build apt configuration
     chroot: false
     command: >
       set -e;
@@ -54,12 +54,15 @@ actions:
       head -n10000
       "$ROOTDIR/etc/apt/apt.conf"
       "$ROOTDIR/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/etc/apt/preferences"
+      "$ROOTDIR/etc/apt/preferences.d"/*
       "$ROOTDIR/etc/apt/sources.list"
       "$ROOTDIR/etc/apt/sources.list.d"/*
       "$ROOTDIR/etc/debian_chroot"
       "$ROOTDIR/lib/os-release"
       || true;
       ls -l
+      "$ROOTDIR/etc/apt/auth.conf.d"/*
       "$ROOTDIR/etc/apt/keyrings"
       "$ROOTDIR/etc/apt/trusted.gpg.d"
       "$ROOTDIR/usr/share/keyrings"

@@ -274,7 +274,25 @@ actions:
   - action: run
     label: list final apt configuration
     chroot: false
-    command: 'find "$ROOTDIR/etc/apt" -ls'
+    command: >
+      set -e;
+      find "$ROOTDIR/etc/apt" -ls;
+      head -n10000
+      "$ROOTDIR/etc/apt/apt.conf"
+      "$ROOTDIR/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/etc/apt/preferences"
+      "$ROOTDIR/etc/apt/preferences.d"/*
+      "$ROOTDIR/etc/apt/sources.list"
+      "$ROOTDIR/etc/apt/sources.list.d"/*
+      "$ROOTDIR/etc/debian_chroot"
+      "$ROOTDIR/lib/os-release"
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/auth.conf.d"/*
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
 
   - action: run
     label: save final sources.list
@@ -497,6 +515,8 @@ actions:
       head -n10000
       "$ROOTDIR/files/etc/apt/apt.conf"
       "$ROOTDIR/files/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/files/etc/apt/preferences"
+      "$ROOTDIR/files/etc/apt/preferences.d"/*
       "$ROOTDIR/files/etc/apt/sources.list"
       "$ROOTDIR/files/etc/apt/sources.list.d"/*
       "$ROOTDIR/files/etc/debian_chroot"
@@ -505,7 +525,8 @@ actions:
       "$ROOTDIR/metadata"
       || true;
       ls -l
-      "$ROOTDIR/etc/apt/keyrings"
-      "$ROOTDIR/etc/apt/trusted.gpg.d"
-      "$ROOTDIR/usr/share/keyrings"
+      "$ROOTDIR/files/etc/apt/auth.conf.d"/*
+      "$ROOTDIR/files/etc/apt/keyrings"
+      "$ROOTDIR/files/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/files/usr/share/keyrings"
       || true;
