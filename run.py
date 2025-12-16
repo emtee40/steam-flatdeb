@@ -898,12 +898,23 @@ class Builder:
                 else:
                     self.final_apt_keyrings.append(keyring)
 
-            keyrings = source.get('keyrings', [])
+            if for_build:
+                keyrings_field = 'build_keyrings'
+                keyrings = source.get(
+                    'build_keyrings',
+                    source.get('keyrings', []),
+                )
 
-            if keyrings:
-                if for_build:
+                if keyrings:
                     self.build_apt_keyrings.extend(keyrings)
-                else:
+            else:
+                keyrings_field = 'final_keyrings'
+                keyrings = source.get(
+                    'final_keyrings',
+                    source.get('keyrings', []),
+                )
+
+                if keyrings:
                     self.final_apt_keyrings.extend(keyrings)
 
             uri = source['apt_uri']
@@ -920,10 +931,13 @@ class Builder:
                 self.suite_details.get('apt_components', ['main'])
             )
             signed_by_str = source.get(
-                'signed_by',
+                keyrings_field,
                 source.get(
-                    'keyrings',
-                    self.suite_details.get('signed_by', []),
+                    'signed_by',
+                    source.get(
+                        'keyrings',
+                        self.suite_details.get('signed_by', []),
+                    ),
                 ),
             )
             signed_by: typing.List[SignedBy] = []
