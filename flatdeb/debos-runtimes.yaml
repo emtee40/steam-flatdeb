@@ -54,6 +54,17 @@ actions:
     compression: gz
     file: {{ $apt_tarball }}
 
+  {{ if $foreignarchs }}
+  - action: run
+    label: add-foreign-architectures
+    chroot: true
+    command: |
+      set -eux
+      for a in {{ $foreignarchs }}; do
+        dpkg --add-architecture "$a"
+      done
+  {{ end }}
+
   # TODO: This duplicates what we should have done in debos-base.yaml
   - action: run
     label: disable-services
@@ -261,17 +272,19 @@ actions:
   {{ end }}{{/* platform */}}
 
   - action: run
-    label: distrust build-only apt keys
+    label: remove build-only apt configuration
     chroot: false
     command: |
       set -e
       echo
+      rm -frv "$ROOTDIR/etc/apt/apt.conf.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/auth.conf.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/keyrings"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/preferences"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/sources.list.d"/flatdeb-build-*
       rm -frv "$ROOTDIR/etc/apt/trusted.gpg"
+      rm -frv "$ROOTDIR/etc/apt/trusted.gpg.d"/flatdeb-build-*
       rm -frv "$ROOTDIR/etc/apt/trusted.gpg~"
-      rm -frv "$ROOTDIR/etc/apt/trusted.gpg.d"/flatdeb-build-*.asc
-      rm -frv "$ROOTDIR/etc/apt/trusted.gpg.d"/flatdeb-build-*.gpg
-      rm -frv "$ROOTDIR/etc/apt/keyrings"/flatdeb-build-*.asc
-      rm -frv "$ROOTDIR/etc/apt/keyrings"/flatdeb-build-*.gpg
 
   - action: overlay
     source: runtimes/{{ $runtime }}/apt-overlay

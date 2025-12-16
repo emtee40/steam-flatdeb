@@ -18,6 +18,7 @@ SPDX-License-Identifier: MIT
 {{- $variant_id := or .variant_id "base" -}}
 {{- $artifact_prefix := or .artifact_prefix (printf "base-%s-%s" $suite $architecture) -}}
 {{- $ospack := or .ospack (printf "%s.tar.gz" $artifact_prefix) -}}
+{{- $apt_tarball := or .apt_tarball (printf "%s.apt.tar.gz" $artifact_prefix) -}}
 {{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
 
 architecture: {{ $architecture }}
@@ -100,17 +101,6 @@ actions:
     label: usrmerge
     chroot: false
     command: 'echo; "$RECIPEDIR/usrmerge" "$ROOTDIR"'
-  {{ end }}
-
-  {{ if $foreignarchs }}
-  - action: run
-    label: add-foreign-architectures
-    chroot: true
-    command: |
-      set -eux
-      for a in {{ $foreignarchs }}; do
-        dpkg --add-architecture "$a"
-      done
   {{ end }}
 
   - action: run
@@ -199,7 +189,7 @@ actions:
     command: >
       set -e;
       echo;
-      tar -cf "$ARTIFACTDIR/{{ $artifact_prefix }}.apt.tar.gz"
+      tar -cf "$ARTIFACTDIR/{{ $apt_tarball }}"
       --numeric-owner
       --sort=name
       --use-compress-program="pigz -n --rsyncable"

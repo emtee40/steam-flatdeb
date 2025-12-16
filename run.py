@@ -506,6 +506,7 @@ class Builder:
         )
         parser.add_argument('--suite', '-d', default=self.apt_suite)
         parser.add_argument('--architecture', '--arch', '-a')
+        parser.add_argument('--apt-architectures', default='')
         parser.add_argument('--runtime-branch', default=self.runtime_branch)
         parser.add_argument('--version', action='store_true')
         parser.add_argument(
@@ -813,6 +814,11 @@ class Builder:
         else:
             self.dpkg_archs = args.architecture.split(',')
 
+        if args.apt_architectures:
+            self.apt_archs = sorted(args.apt_architectures.split(','))
+        else:
+            self.apt_archs = sorted(self.dpkg_archs)
+
         self.flatpak_arch = self.dpkg_to_flatpak_arch(self.primary_dpkg_arch)
 
         self.ensure_build_area()
@@ -1073,20 +1079,25 @@ class Builder:
 
             tarball = 'base-{}-{}.tar.gz'.format(
                 self.apt_suite,
-                ','.join(self.dpkg_archs),
+                self.primary_dpkg_arch,
             )
             output = os.path.join(self.build_area, tarball)
             mtree = 'base-{}-{}.mtree.gz'.format(
                 self.apt_suite,
-                ','.join(self.dpkg_archs),
+                self.primary_dpkg_arch,
             )
             mtree = os.path.join(self.build_area, mtree)
+            apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+                self.apt_suite,
+                ','.join(self.apt_archs),
+            )
+            apt_output = os.path.join(self.build_area, apt_tarball)
 
             self.configure_apt(
                 os.path.join(scratch, 'suites', apt_suite, 'overlay'),
                 self.build_apt_sources,
                 self.build_apt_keyrings,
-                apt_keyring_prefix='flatdeb-build-',
+                for_build=True,
             )
 
             apt_keyrings = list(self.build_apt_keyrings)
@@ -1137,12 +1148,17 @@ class Builder:
                     ),
                 ),
                 '-t', 'ospack:{}'.format(tarball + '.new'),
+                '-t', 'apt_tarball:{}'.format(apt_tarball + '.new'),
                 '-t', 'artifact_prefix:base-{}-{}'.format(
                     self.apt_suite,
-                    ','.join(self.dpkg_archs),
+                    self.primary_dpkg_arch,
                 ),
                 '-t', 'foreignarchs:{}'.format(
-                    ' '.join(self.dpkg_archs[1:]),
+                    ' '.join([
+                        a
+                        for a in self.apt_archs
+                        if a != self.primary_dpkg_arch
+                    ]),
                 ),
                 '-t', 'mergedusr:{}'.format(
                     str(
@@ -1218,6 +1234,7 @@ class Builder:
             subprocess.check_call(argv)
 
             os.rename(output + '.new', output)
+            os.rename(apt_output + '.new', apt_output)
 
             if self.do_mtree:
                 self.generate_mtree(output, mtree)
@@ -1294,11 +1311,11 @@ class Builder:
 
         tarball = 'base-{}-{}.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            self.primary_dpkg_arch,
         )
         apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            ','.join(self.apt_archs),
         )
 
         with ExitStack() as stack:
@@ -1485,11 +1502,11 @@ class Builder:
 
         tarball = 'base-{}-{}.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            self.primary_dpkg_arch,
         )
         apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            ','.join(self.apt_archs),
         )
 
         with ExitStack() as stack:
@@ -1530,7 +1547,7 @@ class Builder:
                         self.build_area,
                         'base-{}-{}.source-required.txt'.format(
                             self.apt_suite,
-                            ','.join(self.dpkg_archs),
+                            self.primary_dpkg_arch,
                         ),
                     ),
                     os.path.join(
@@ -1731,6 +1748,13 @@ class Builder:
         **kwargs
     ):
         # type: (...) -> None
+
+        for a in self.dpkg_archs:
+            if a not in self.apt_archs:
+                raise SystemExit(
+                    f'Architecture "{a}" requested but not available from apt',
+                )
+
         if self.ostree_commit:
             self.ensure_local_repo()
 
@@ -1742,16 +1766,16 @@ class Builder:
 
         tarball = 'base-{}-{}.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            self.primary_dpkg_arch,
         )
         apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            ','.join(self.apt_archs),
         )
 
         source_required = 'base-{}-{}.source-required.txt'.format(
             self.apt_suite,
-            ','.join(self.dpkg_archs),
+            self.primary_dpkg_arch,
         )
 
         with ExitStack() as stack:
@@ -2329,7 +2353,7 @@ class Builder:
         overlay,        # type: str
         apt_sources,    # type: typing.Iterable[AptSource]
         apt_keyrings,   # type: typing.Iterable[str]
-        apt_keyring_prefix='',
+        for_build=False,
     ):
         # type: (...) -> None
         """
@@ -2337,6 +2361,7 @@ class Builder:
         created from the same base have their version numbers
         aligned.
         """
+
         for d in (
             'apt.conf.d',
             'keyrings',
@@ -2348,6 +2373,24 @@ class Builder:
                 0o755,
                 exist_ok=True,
             )
+
+        if for_build:
+            apt_keyring_prefix = 'flatdeb-build-'
+
+            with open(
+                Path(
+                    overlay, 'etc', 'apt', 'apt.conf.d',
+                    'flatdeb-build-architectures.conf',
+                ),
+                'w',
+                encoding='utf-8'
+            ) as writer:
+                writer.write('APT::Architectures "";\n')
+
+                for arch in self.apt_archs:
+                    writer.write(f'APT::Architectures:: "{arch}";\n')
+        else:
+            apt_keyring_prefix = ''
 
         with open(
             os.path.join(overlay, 'etc', 'apt', 'sources.list'),
