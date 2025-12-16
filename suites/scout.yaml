@@ -11,6 +11,8 @@ apt_components:
 can_merge_usr: after_sysroot
 has_automatic_dbgsym: true
 debootstrap_script: unstable
+mmdebstrap_hook_dirs:
+  - mmdebstrap/hooks/jessie-or-older
 strip_source_version_suffix: '\+b?srt[0-9~].*'
 sources:
   - label: steamrt
