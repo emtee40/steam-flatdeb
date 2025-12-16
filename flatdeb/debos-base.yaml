@@ -18,7 +18,7 @@ SPDX-License-Identifier: MIT
 {{- $variant_id := or .variant_id "base" -}}
 {{- $artifact_prefix := or .artifact_prefix (printf "base-%s-%s" $suite $architecture) -}}
 {{- $ospack := or .ospack (printf "%s.tar.gz" $artifact_prefix) -}}
-{{- $apt_tarball := or .apt_tarball (printf "%s.apt.tar.gz" $artifact_prefix) -}}
+{{- $apt_tarball := or .apt_tarball (printf "%s.flatdeb-build-apt.tar.gz" $artifact_prefix) -}}
 {{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
 
 architecture: {{ $architecture }}

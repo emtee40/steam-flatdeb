@@ -1087,7 +1087,7 @@ class Builder:
                 self.primary_dpkg_arch,
             )
             mtree = os.path.join(self.build_area, mtree)
-            apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+            apt_tarball = 'base-{}-{}.flatdeb-build-apt.tar.gz'.format(
                 self.apt_suite,
                 ','.join(self.apt_archs),
             )
@@ -1313,7 +1313,7 @@ class Builder:
             self.apt_suite,
             self.primary_dpkg_arch,
         )
-        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+        apt_tarball = 'base-{}-{}.flatdeb-build-apt.tar.gz'.format(
             self.apt_suite,
             ','.join(self.apt_archs),
         )
@@ -1504,7 +1504,7 @@ class Builder:
             self.apt_suite,
             self.primary_dpkg_arch,
         )
-        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+        apt_tarball = 'base-{}-{}.flatdeb-build-apt.tar.gz'.format(
             self.apt_suite,
             ','.join(self.apt_archs),
         )
@@ -1768,7 +1768,7 @@ class Builder:
             self.apt_suite,
             self.primary_dpkg_arch,
         )
-        apt_tarball = 'base-{}-{}.apt.tar.gz'.format(
+        apt_tarball = 'base-{}-{}.flatdeb-build-apt.tar.gz'.format(
             self.apt_suite,
             ','.join(self.apt_archs),
         )

@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
 {{- $debug_prefix := or .debug_prefix (printf "%s-debug" $artifact_prefix) -}}
 {{- $debug_tarball := or .debug_tarball "" -}}
 {{- $ospack := or .ospack (printf "base-%s-%s.tar.gz" $suite $architecture) -}}
-{{- $apt_tarball := or .apt_tarball (printf "base-%s-%s.apt.tar.gz" $suite $architecture) -}}
+{{- $apt_tarball := or .apt_tarball (printf "base-%s-%s.flatdeb-build-apt.tar.gz" $suite $architecture) -}}
 
 architecture: {{ $architecture }}
 
