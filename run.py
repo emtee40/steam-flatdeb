@@ -2415,17 +2415,26 @@ class Builder:
                 writer.write('{}\n'.format(source))
 
             for keyring in apt_keyrings:
-                if os.path.exists(os.path.join('suites', keyring)):
-                    keyring = os.path.join('suites', keyring)
-                elif os.path.exists(keyring):
-                    pass
-                else:
-                    raise RuntimeError('Cannot open {}'.format(keyring))
-
                 if self.use_signed_by:
                     keyring_dir = 'keyrings'
                 else:
                     keyring_dir = 'trusted.gpg.d'
+
+                if keyring.startswith('/'):
+                    # Assume it will be installed via a
+                    # *-archive-keyring package
+                    logger.debug('Assuming %s is in container', keyring)
+                    continue
+                elif os.path.exists(os.path.join('suites', keyring)):
+                    keyring = os.path.join('suites', keyring)
+                    logger.debug(
+                        'Will copy local %r to %r',
+                        keyring, keyring_dir,
+                    )
+                elif os.path.exists(keyring):
+                    logger.debug('Will copy %r to %r', keyring, keyring_dir)
+                else:
+                    raise RuntimeError('Cannot open {}'.format(keyring))
 
                 shutil.copyfile(
                     os.path.abspath(keyring),
