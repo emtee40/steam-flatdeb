@@ -25,6 +25,8 @@ sources:
     apt_uri: 'http://deb.debian.org/debian-debug'
     apt_suite: 'forky-debug'
     deb-src: false
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
 
   - label: debian-unstable
     apt_uri: 'http://deb.debian.org/debian'
@@ -33,6 +35,8 @@ sources:
     apt_uri: 'http://deb.debian.org/debian-debug'
     apt_suite: 'unstable-debug'
     deb-src: false
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
 
   - label: debian-security
     apt_uri: 'http://deb.debian.org/debian-security'
@@ -41,6 +45,8 @@ sources:
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     apt_suite: 'forky-security-debug'
     deb-src: false
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
 
   - label: steamrt
     build_apt_uri: 'http://repo.steampowered.com/steamrt5/apt'
@@ -49,6 +55,8 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
   - label: steamrt-runtime-overlay
     build_apt_uri: 'http://repo.steampowered.com/steamrt5/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt5/apt'
@@ -57,4 +65,6 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
 ...

@@ -12,6 +12,8 @@ can_merge_usr: after_sysroot
 has_automatic_dbgsym: true
 strip_source_version_suffix: '\+bsrt3c?[.~].*'
 bootstrap_keyring: '0d6c9793-debian-archive-bullseye-stable.gpg'
+signed_by:
+  - /usr/share/keyrings/debian-archive-keyring.gpg
 sources:
   - label: debian
     apt_uri: 'http://archive.debian.org/debian'
@@ -20,6 +22,8 @@ sources:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
       - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
       - '0d6c9793-debian-archive-bullseye-stable.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.gpg
   - label: debian-debug
     apt_uri: 'http://archive.debian.org/debian-debug'
     apt_suite: 'bullseye-debug'
@@ -27,6 +31,8 @@ sources:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
       - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
       - '0d6c9793-debian-archive-bullseye-stable.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.gpg
     deb-src: false
 
   - label: debian-security
@@ -37,12 +43,16 @@ sources:
       - '8dd47936-debian-archive-bullseye-automatic.gpg'
       - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
       - '0d6c9793-debian-archive-bullseye-stable.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.gpg
   - label: debian-security-debug
     # Will transition to archive.debian.org at EOL in mid 2026
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     apt_suite: 'bullseye-security-debug'
     keyrings:
       - '4aad5c5d-debian-archive-bullseye-security-automatic.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.gpg
     deb-src: false
 
   - label: steamrt
@@ -52,6 +62,8 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
   - label: steamrt-runtime-overlay
     build_apt_uri: 'http://repo.steampowered.com/steamrt3c/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt3c/apt'
@@ -60,4 +72,6 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
 ...

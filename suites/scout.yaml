@@ -22,6 +22,8 @@ sources:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
     apt_components:
       - main
   - label: steamrt-debug
@@ -31,6 +33,8 @@ sources:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
     apt_components:
       - main/debug
     deb: true

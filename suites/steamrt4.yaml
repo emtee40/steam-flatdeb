@@ -21,6 +21,8 @@ sources:
     keyrings:
       - '75b188bd-debian-archive-trixie-automatic.gpg'
       - 'b2c39de4-debian-archive-trixie-stable.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
   - label: debian-debug
     apt_uri: 'http://deb.debian.org/debian-debug'
     apt_suite: 'trixie-debug'
@@ -28,6 +30,8 @@ sources:
     keyrings:
       - '75b188bd-debian-archive-trixie-automatic.gpg'
       - 'b2c39de4-debian-archive-trixie-stable.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
 
   - label: debian-security
     apt_uri: 'http://deb.debian.org/debian-security'
@@ -35,6 +39,8 @@ sources:
     keyrings:
       - '75b188bd-debian-archive-trixie-automatic.gpg'
       - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
   - label: debian-security-debug
     apt_uri: 'http://deb.debian.org/debian-security-debug'
     apt_suite: 'trixie-security-debug'
@@ -42,6 +48,8 @@ sources:
     keyrings:
       - '75b188bd-debian-archive-trixie-automatic.gpg'
       - '4cce68c6-debian-archive-trixie-security-automatic.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.pgp
 
   - label: steamrt
     build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
@@ -50,6 +58,8 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
   - label: steamrt-runtime-overlay
     build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
     apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
@@ -58,4 +68,6 @@ sources:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
 ...
